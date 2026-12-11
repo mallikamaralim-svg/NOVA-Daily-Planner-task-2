@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA - Daily Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">N</div>
+            <h2>NOVA<span>.</span></h2>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav class="navigation">
+            <a href="#" class="nav-link active">
+                <span>▦</span> Overview
+            </a>
+
+            <a href="#taskArea" class="nav-link">
+                <span>✓</span> My Tasks
+            </a>
+
+            <a href="#taskArea" class="nav-link">
+                <span>◷</span> Pending Tasks
+            </a>
+
+            <a href="#taskArea" class="nav-link">
+                <span>★</span> Completed
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="upgrade-card">
+                <div class="upgrade-icon">✦</div>
+                <h3>Stay Productive!</h3>
+                <p>Small steps lead to big achievements.</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">M</div>
+                <div>
+                    <h4>My Workspace</h4>
+                    <p>Personal Planner</p>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / Overview</p>
+                <h3>Dashboard</h3>
+            </div>
+
+            <div class="top-actions">
+                <span class="status-dot"></span>
+                <span>Personal Workspace</span>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <p class="welcome-date" id="currentDate"></p>
+                <h1>Make today <span>count.</span></h1>
+                <p class="welcome-text">
+                    Plan your work, stay focused and achieve your goals.
+                </p>
+            </div>
+
+            <div class="welcome-decoration">
+                <div class="decoration-circle">✦</div>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card purple">
+                <div class="stat-top">
+                    <span>Total Tasks</span>
+                    <span class="stat-icon">▦</span>
+                </div>
+                <h2 id="totalTasks">0</h2>
+                <p>All your activities</p>
+            </div>
+
+            <div class="stat-card green">
+                <div class="stat-top">
+                    <span>Completed</span>
+                    <span class="stat-icon">✓</span>
+                </div>
+                <h2 id="completedTasks">0</h2>
+                <p>Successfully finished</p>
+            </div>
+
+            <div class="stat-card orange">
+                <div class="stat-top">
+                    <span>Pending</span>
+                    <span class="stat-icon">◷</span>
+                </div>
+                <h2 id="pendingTasks">0</h2>
+                <p>Waiting to be completed</p>
+            </div>
+
+        </section>
+
+        <!-- Task area -->
+        <section class="task-panel" id="taskArea">
+
+            <div class="section-heading">
+                <div>
+                    <p class="small-heading">YOUR WORKSPACE</p>
+                    <h2>My Daily Tasks</h2>
+                    <p class="section-description">
+                        Keep track of everything that matters.
+                    </p>
+                </div>
+
+                <div class="today-label">● Today's Plan</div>
+            </div>
+
+            <!-- Add Task -->
+            <div class="add-task-box">
+
+                <div class="input-icon">✎</div>
+
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="What would you like to accomplish?"
+                    maxlength="100"
+                >
+
+                <button id="addBtn">+ Add Task</button>
+
+            </div>
+
+            <!-- Filters -->
+            <div class="task-toolbar">
+                <h3>Task List</h3>
+
+                <div class="filter-buttons">
+                    <button class="filter active" data-filter="all">
+                        All
+                    </button>
+
+                    <button class="filter" data-filter="pending">
+                        Pending
+                    </button>
+
+                    <button class="filter" data-filter="completed">
+                        Completed
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic tasks -->
+            <ul id="taskList" class="task-list"></ul>
+
+            <div id="emptyMessage" class="empty-message">
+                <div class="empty-icon">✦</div>
+                <h3>Nothing here yet!</h3>
+                <p>Add your first task and start making progress.</p>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>Made with focus & creativity.</p>
+            <p>© 2026 NOVA Planner</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
